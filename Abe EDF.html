@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDF-PhishGuard - Digital Activity & Anti-Drone Threat Awareness</title>
+    <style>
+        :root {
+            --primary-color: #1a3a5f;
+            --secondary-color: #2c5282;
+            --accent-color: #e53e3e;
+            --light-color: #f7fafc;
+            --dark-color: #2d3748;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f4f8;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #cbd5e0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #c53030;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+        }
+        
+        .card-header h3 {
+            color: var(--primary-color);
+        }
+        
+        .card-icon {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+        
+        .threat-level {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+        }
+        
+        .threat-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .threat-low {
+            background-color: var(--success-color);
+        }
+        
+        .threat-medium {
+            background-color: var(--warning-color);
+        }
+        
+        .threat-high {
+            background-color: var(--danger-color);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+        
+        /* Modules Section */
+        .modules {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+        
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .module-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .module-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .module-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--success-color);
+            border-radius: 4px;
+        }
+        
+        /* Activities Section */
+        .recent-activities {
+            margin-bottom: 3rem;
+        }
+        
+        .activity-list {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        .activity-item {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .activity-info {
+            flex: 1;
+        }
+        
+        .activity-time {
+            color: #718096;
+            font-size: 0.8rem;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .status-success {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .status-warning {
+            background-color: #fefcbf;
+            color: #744210;
+        }
+        
+        .status-danger {
+            background-color: #fed7d7;
+            color: #742a2a;
+        }
+        
+        /* Training Simulator */
+        .training-simulator {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .simulator-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .email-preview {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .email-header {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .email-subject {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .email-from {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .email-body {
+            line-height: 1.6;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        /* Anti-Drone Monitor */
+        .drone-monitor {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .monitor-map {
+            height: 300px;
+            background-color: #e2e8f0;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .drone-marker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--danger-color);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            margin: 1rem 0;
+        }
+        
+        .footer-links a {
+            color: #cbd5e0;
+            margin: 0 1rem;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #718096;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.75rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    <h1>EDF-PhishGuard</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active">Dashboard</a></li>
+                        <li><a href="#">Training</a></li>
+                        <li><a href="#">Threat Intel</a></li>
+                        <li><a href="#">SOC Integration</a></li>
+                        <li><a href="#">Reports</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Digital Activity & Anti-Drone Threat Awareness</h2>
+                <p>Comprehensive cyber defense training integrated with advanced drone threat detection capabilities for the Ethiopian Defense Force</p>
+                <div>
+                    <a href="#" class="btn">Access Training Portal</a>
+                    <a href="#" class="btn btn-outline">View Threat Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <!-- Dashboard -->
+            <div class="dashboard">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Threat Overview</h3>
+                        <div class="card-icon">⚠️</div>
+                    </div>
+                    <div class="threat-level">
+                        <div class="threat-indicator threat-medium"></div>
+                        <span>Medium Threat Level</span>
+                    </div>
+                    <p>Current system indicates elevated phishing attempts and potential drone reconnaissance activity in sector 4.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Phishing Alerts</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Drone Detections</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">87%</div>
+                            <div class="stat-label">Training Completion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Anti-Drone Detection</h3>
+                        <div class="card-icon">🚁</div>
+                    </div>
+                    <div class="threat-level">
+                        <div class="threat-indicator threat-low"></div>
+                        <span>Low Drone Activity</span>
+                    </div>
+                    <p>No unauthorized drone incursions detected in the last 24 hours. All perimeter sensors operational.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Sensors Active</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">0</div>
+                            <div class="stat-label">Incursions Today</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">System Uptime</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>MISP Threat Intel</h3>
+                        <div class="card-icon">🔍</div>
+                    </div>
+                    <div class="threat-level">
+                        <div class="threat-indicator threat-high"></div>
+                        <span>High Intel Activity</span>
+                    </div>
+                    <p>MISP platform correlating 142 new threat indicators related to recent regional cyber campaigns.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-value">142</div>
+                            <div class="stat-label">New Indicators</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Correlated Events</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">Shared Feeds</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Modules -->
+            <div class="modules">
+                <h2 class="section-title">Cyber Awareness Training Modules</h2>
+                <div class="module-grid">
+                    <div class="module-card" onclick="openModule('phishing')">
+                        <div class="module-icon">📧</div>
+                        <h4>Phishing Identification</h4>
+                        <p>Learn to identify and report sophisticated phishing attempts</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 75%"></div>
+                        </div>
+                        <span>75% Complete</span>
+                    </div>
+                    <div class="module-card" onclick="openModule('secure-comms')">
+                        <div class="module-icon">🔒</div>
+                        <h4>Secure Communications</h4>
+                        <p>Best practices for encrypted and secure military communications</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 40%"></div>
+                        </div>
+                        <span>40% Complete</span>
+                    </div>
+                    <div class="module-card" onclick="openModule('drone-response')">
+                        <div class="module-icon">🚁</div>
+                        <h4>Drone Threat Response</h4>
+                        <p>Protocols for detecting and responding to unauthorized UAV activity</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 90%"></div>
+                        </div>
+                        <span>90% Complete</span>
+                    </div>
+                    <div class="module-card" onclick="openModule('soc-integration')">
+                        <div class="module-icon">🏢</div>
+                        <h4>SOC Integration</h4>
+                        <p>Working with Security Operations Center for threat response</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 60%"></div>
+                        </div>
+                        <span>60% Complete</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phishing Training Simulator -->
+            <div class="training-simulator">
+                <div class="simulator-header">
+                    <h2 class="section-title">Phishing Simulation Training</h2>
+                </div>
+                <div class="email-preview">
+                    <div class="email-header">
+                        <div class="email-subject">URGENT: Your EDF Account Requires Immediate Verification</div>
+                        <div class="email-from">From: "EDF IT Support" &lt;support@edf-verify.com&gt;</div>
+                    </div>
+                    <div class="email-body">
+                        <p>Dear EDF Personnel,</p>
+                        <p>Our security system has detected unusual login activity on your account. To prevent unauthorized access, we require immediate verification of your credentials.</p>
+                        <p>Please click the link below to verify your account within the next 2 hours:</p>
+                        <p><a href="#" style="color: #3182ce;">https://edf-verification.secure-login.com</a></p>
+                        <p>Failure to verify may result in account suspension.</p>
+                        <p>Thank you,<br>EDF IT Security Team</p>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn" onclick="handlePhishingResponse('report')">Report as Phishing</button>
+                    <button class="btn btn-outline" style="border-color: #718096; color: #718096;" onclick="handlePhishingResponse('legitimate')">Mark as Legitimate</button>
+                </div>
+            </div>
+
+            <!-- Anti-Drone Monitor -->
+            <div class="drone-monitor">
+                <h2 class="section-title">Anti-Drone Threat Monitor</h2>
+                <div class="threat-level">
+                    <div class="threat-indicator threat-low"></div>
+                    <span>No active drone threats detected</span>
+                </div>
+                <div class="monitor-map" id="droneMap">
+                    <div>Drone Detection Monitoring Area</div>
+                    <!-- Drone markers will be added dynamically -->
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeDrones">0</div>
+                        <div class="stat-label">Active Drones</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="sensorsOnline">12</div>
+                        <div class="stat-label">Sensors Online</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="lastDetection">2h</div>
+                        <div class="stat-label">Last Detection</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="recent-activities">
+                <h2 class="section-title">Recent Security Activities</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">📧</div>
+                        <div class="activity-info">
+                            <div>Phishing simulation exercise completed by Unit 4</div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                        <div class="status-badge status-success">Success</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🚁</div>
+                        <div class="activity-info">
+                            <div>Drone detection sensor calibration in Sector 2</div>
+                            <div class="activity-time">4 hours ago</div>
+                        </div>
+                        <div class="status-badge status-warning">Maintenance</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🔍</div>
+                        <div class="activity-info">
+                            <div>MISP threat intelligence feed updated with new IOCs</div>
+                            <div class="activity-time">6 hours ago</div>
+                        </div>
+                        <div class="status-badge status-success">Updated</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">⚠️</div>
+                        <div class="activity-info">
+                            <div>Elevated network scanning detected from external IPs</div>
+                            <div class="activity-time">8 hours ago</div>
+                        </div>
+                        <div class="status-badge status-danger">Alert</div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">🛡️</div>
+                        <div class="activity-info">
+                            <div>Quarterly cyber defense training session scheduled</div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                        <div class="status-badge status-success">Scheduled</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">🛡️</div>
+                    <h1>EDF-PhishGuard</h1>
+                </div>
+                <p>Ethiopian Defense Force Cyber Center Capacity Building</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Documentation</a>
+                </div>
+                <p>&copy; 2025 EDF-PhishGuard System. Prepared by Abere Worku.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Training Module Modal -->
+    <div class="modal" id="moduleModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h2 id="modalTitle">Training Module</h2>
+            <div id="modalContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // System State
+        const systemState = {
+            threatLevel: 'medium',
+            activeDrones: 0,
+            phishingAttempts: 24,
+            trainingProgress: 87,
+            lastDroneDetection: '2h ago',
+            mispIndicators: 142
+        };
+
+        // Initialize the system
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDashboard();
+            simulateDroneActivity();
+            startThreatUpdates();
+        });
+
+        // Update dashboard with current state
+        function updateDashboard() {
+            document.getElementById('activeDrones').textContent = systemState.activeDrones;
+            document.getElementById('sensorsOnline').textContent = 12; // Fixed for demo
+            document.getElementById('lastDetection').textContent = systemState.lastDroneDetection;
+        }
+
+        // Simulate drone detection activity
+        function simulateDroneActivity() {
+            const droneMap = document.getElementById('droneMap');
+            
+            // Clear existing markers
+            droneMap.innerHTML = '<div>Drone Detection Monitoring Area</div>';
+            
+            // Add random drone markers based on threat level
+            if (systemState.activeDrones > 0) {
+                for (let i = 0; i < systemState.activeDrones; i++) {
+                    const marker = document.createElement('div');
+                    marker.className = 'drone-marker';
+                    marker.style.left = `${20 + Math.random() * 60}%`;
+                    marker.style.top = `${20 + Math.random() * 60}%`;
+                    droneMap.appendChild(marker);
+                }
+                
+                // Update threat indicator
+                const threatIndicator = document.querySelector('.drone-monitor .threat-indicator');
+                const threatText = document.querySelector('.drone-monitor .threat-level span');
+                
+                if (systemState.activeDrones >= 3) {
+                    threatIndicator.className = 'threat-indicator threat-high';
+                    threatText.textContent = 'High Drone Activity';
+                } else {
+                    threatIndicator.className = 'threat-indicator threat-medium';
+                    threatText.textContent = 'Medium Drone Activity';
+                }
+            }
+        }
+
+        // Simulate threat updates
+        function startThreatUpdates() {
+            setInterval(() => {
+                // Randomly change drone activity
+                if (Math.random() > 0.7) {
+                    systemState.activeDrones = Math.floor(Math.random() * 5);
+                    systemState.lastDroneDetection = 'Just now';
+                    updateDashboard();
+                    simulateDroneActivity();
+                }
+                
+                // Update phishing attempts
+                if (Math.random() > 0.8) {
+                    systemState.phishingAttempts += Math.floor(Math.random() * 3);
+                    document.querySelector('.stat-value').textContent = systemState.phishingAttempts;
+                }
+            }, 10000); // Update every 10 seconds
+        }
+
+        // Handle phishing simulation responses
+        function handlePhishingResponse(action) {
+            const resultModal = document.getElementById('moduleModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            if (action === 'report') {
+                modalTitle.textContent = 'Correct Identification!';
+                modalContent.innerHTML = `
+                    <p>You correctly identified this as a phishing attempt. Well done!</p>
+                    <h3>Red Flags Identified:</h3>
+                    <ul>
+                        <li>Suspicious sender domain (edf-verify.com instead of official EDF domain)</li>
+                        <li>Urgent language creating false sense of emergency</li>
+                        <li>Request for credentials via email link</li>
+                        <li>Generic greeting instead of personalized address</li>
+                    </ul>
+                    <p>Your response has been logged and the threat has been reported to the SOC.</p>
+                    <button class="btn" onclick="closeModal()">Continue Training</button>
+                `;
+            } else {
+                modalTitle.textContent = 'Phishing Attempt Missed';
+                modalContent.innerHTML = `
+                    <p>This was actually a phishing attempt. Let's review the indicators:</p>
+                    <h3>Phishing Indicators:</h3>
+                    <ul>
+                        <li>The sender address uses "edf-verify.com" instead of the official military domain</li>
+                        <li>Creates false urgency to bypass careful consideration</li>
+                        <li>Requests sensitive credentials via unverified link</li>
+                        <li>Lacks specific identifying information about you</li>
+                    </ul>
+                    <p>Remember: Official EDF communications will never ask for credentials via email links.</p>
+                    <button class="btn" onclick="closeModal()">Review Again</button>
+                `;
+            }
+            
+            resultModal.style.display = 'flex';
+        }
+
+        // Open training module
+        function openModule(module) {
+            const modal = document.getElementById('moduleModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            const modules = {
+                'phishing': {
+                    title: 'Phishing Identification Training',
+                    content: `
+                        <h3>Learning Objectives:</h3>
+                        <ul>
+                            <li>Identify common phishing email characteristics</li>
+                            <li>Recognize social engineering tactics</li>
+                            <li>Understand proper reporting procedures</li>
+                            <li>Practice response to simulated attacks</li>
+                        </ul>
+                        
+                        <h3>Key Indicators of Phishing:</h3>
+                        <ul>
+                            <li><strong>Sender Address:</strong> Check for spoofed or suspicious domains</li>
+                            <li><strong>Urgency:</strong> Beware of emails creating false emergencies</li>
+                            <li><strong>Links & Attachments:</strong> Hover to preview URLs before clicking</li>
+                            <li><strong>Grammar & Spelling:</strong> Poor language can indicate scams</li>
+                            <li><strong>Requests for Information:</strong> Legitimate organizations won't ask for sensitive data via email</li>
+                        </ul>
+                        
+                        <div class="action-buttons">
+                            <button class="btn" onclick="startPhishingSimulation()">Start Simulation</button>
+                            <button class="btn btn-outline" style="border-color: #718096; color: #718096;" onclick="closeModal()">Close</button>
+                        </div>
+                    `
+                },
+                'drone-response': {
+                    title: 'Drone Threat Response Protocols',
+                    content: `
+                        <h3>Detection Systems:</h3>
+                        <ul>
+                            <li><strong>RF Sensors:</strong> Monitor drone communication frequencies</li>
+                            <li><strong>Radar Systems:</strong> Track aerial objects in protected airspace</li>
+                            <li><strong>Acoustic Detection:</strong> Identify unique drone sound signatures</li>
+                            <li><strong>Visual Recognition:</strong> AI-powered camera identification</li>
+                        </ul>
+                        
+                        <h3>Response Protocols:</h3>
+                        <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                            <tr>
+                                <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Threat Level</th>
+                                <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Response</th>
+                                <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Notification</th>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Low</td>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Monitor & Log</td>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Local Security</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Medium</td>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Enhanced Monitoring</td>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">SOC & Command</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">High</td>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">Active Countermeasures</td>
+                                <td style="padding: 0.5rem; border-bottom: 1px solid #e2e8f0;">All Relevant Units</td>
+                            </tr>
+                        </table>
+                        
+                        <button class="btn" onclick="closeModal()">Understood</button>
+                    `
+                }
+            };
+            
+            if (modules[module]) {
+                modalTitle.textContent = modules[module].title;
+                modalContent.innerHTML = modules[module].content;
+                modal.style.display = 'flex';
+            }
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('moduleModal').style.display = 'none';
+        }
+
+        // Start phishing simulation
+        function startPhishingSimulation() {
+            closeModal();
+            // Scroll to phishing simulator
+            document.querySelector('.training-simulator').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('moduleModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
