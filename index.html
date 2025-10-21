@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Activity Watcher</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #fff;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    .card {
+      background-color: #1e1e1e;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    h1, h2 {
+      color: #00e0ff;
+    }
+    pre {
+      background: #2c2c2c;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    ul {
+      padding-left: 1rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+    }
+    .status-ok {
+      color: lightgreen;
+    }
+    .status-warning {
+      color: orange;
+    }
+    .status-error {
+      color: red;
+    }
+    .summary {
+      background-color: #333;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: #eee;
+    }
+    #map {
+      height: 300px;
+      border-radius: 12px;
+      margin-top: 1rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+  </style>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-sA+4Hsl2HNjTQ+q2DDr5JY2C6PSW8/5cqRYzgZ0kEd4="
+    crossorigin=""
+  />
+</head>
+<body>
+  <h1>🌐 Digital Activity Watcher</h1>
+  <p>This tool checks what data your browser leaks and who might be tracking your activity online.</p>
+
+  <div class="card">
+    <h2>📍 IP Address & Location</h2>
+    <pre id="ipInfo">Loading...</pre>
+  </div>
+
+  <div class="card">
+    <h2>🧠 Browser Fingerprint</h2>
+    <pre id="fingerprint"></pre>
+  </div>
+
+  <div class="card">
+    <h2>👁️ Known Tracker Domains</h2>
+    <ul id="trackerResults"></ul>
+  </div>
+
+  <div class="card">
+    <h2>🌐 DNS Leak Simulation</h2>
+    <pre id="dnsLeak">Running test...</pre>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ HTTPS / MITM Basic Check</h2>
+    <pre id="httpsCheck">Analyzing...</pre>
+  </div>
+
+  <div class="card">
+    <h2>🗺️ Location Map</h2>
+    <div id="map">Loading map...</div>
+  </div>
+
+  <div class="summary">
+    <h2>📊 Summary of Findings</h2>
+    <ul id="summary"></ul>
+  </div>
+
+  <footer style="margin-top: 3rem; text-align: center; font-size: 0.9rem; color: #888;">
+    <p>Developed by Abere1619 · <a href="https://github.com/Abere1619/digital-activity-watcher" style="color:#00e0ff;">View on GitHub</a></p>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-o9N1jB2G1hF8VyBMXsXnDIdS+/Cp0zzG5rY3fN0T/tE="
+    crossorigin=""
+  ></script>
+
+  <script>
+    const summaryList = document.getElementById('summary');
+
+    const summarize = (label, result, status) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${label}:</strong> ${result}`;
+      li.className = status;
+      summaryList.appendChild(li);
+    };
+
+    // IP Info Fetch
+    let userLat = 0;
+    let userLon = 0;
+    fetch('https://ipapi.co/json/')
+      .then(res => res.json())
+      .then(data => {
+        userLat = data.latitude;
+        userLon = data.longitude;
+
+        const ipInfo = `IP: ${data.ip}\nCity: ${data.city}\nRegion: ${data.region}\nCountry: ${data.country_name}\nOrg: ${data.org}`;
+        document.getElementById('ipInfo').textContent = ipInfo;
+        summarize('IP Info', `${data.ip}, ${data.city}, ${data.country_name}`, 'status-ok');
+
+        // Initialize map after getting coordinates
+        initMap(userLat, userLon);
+      })
+      .catch(err => {
+        document.getElementById('ipInfo').textContent = '❌ Failed to retrieve IP information';
+        summarize('IP Info', 'Failed to retrieve', 'status-error');
+        document.getElementById('map').textContent = 'Map cannot be loaded';
+      });
+
+    // Basic Fingerprint
+    const fingerprint = `User Agent: ${navigator.userAgent}\nLanguage: ${navigator.language}\nResolution: ${screen.width}x${screen.height}\nTimezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+    document.getElementById('fingerprint').textContent = fingerprint;
+    summarize('Browser Fingerprint', `${navigator.language}, ${screen.width}x${screen.height}`, 'status-ok');
+
+    // Tracker Detection (basic)
+    const trackers = ['facebook.net', 'google-analytics.com', 'doubleclick.net', 'googletagmanager.com', 'adservice.google.com'];
+    const results = document.getElementById('trackerResults');
+    let detected = [];
+    trackers.forEach(domain => {
+      let img = new Image();
+      img.src = 'https://' + domain + '/favicon.ico';
+      img.onload = () => {
+        let li = document.createElement('li');
+        li.textContent = `⚠️ Tracker Detected: ${domain}`;
+        li.className = 'status-warning';
+        results.appendChild(li);
+        detected.push(domain);
+        summarize('Tracker Detected', domain, 'status-warning');
+      };
+      img.onerror = () => {
+        let li = document.createElement('li');
+        li.textContent = `✅ No Tracker Found: ${domain}`;
+        li.className = 'status-ok';
+        results.appendChild(li);
+      };
+    });
+
+    // DNS Leak Simulation
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      fetch('https://cloudflare-dns.com/dns-query', {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/dns-json'
+        },
+        signal: controller.signal
+      }).then(res => {
+        clearTimeout(timeout);
+        const status = res.ok ? '✅ DNS over HTTPS likely supported (Cloudflare)' : '⚠️ No DNS over HTTPS detected';
+        document.getElementById('dnsLeak').textContent = status;
+        summarize('DNS Leak', status, res.ok ? 'status-ok' : 'status-warning');
+      }).catch(() => {
+        clearTimeout(timeout);
+        document.getElementById('dnsLeak').textContent = '❌ Could not verify DNS leak status';
+        summarize('DNS Leak', 'Could not verify', 'status-error');
+      });
+    } catch {
+      document.getElementById('dnsLeak').textContent = '❌ Could not verify DNS leak status';
+      summarize('DNS Leak', 'Could not verify', 'status-error');
+    }
+
+    // HTTPS / MITM Check
+    const certCheck = () => {
+      const protocol = window.location.protocol;
+      if (protocol === 'https:') {
+        document.getElementById('httpsCheck').textContent = '✅ Secure HTTPS connection detected';
+        summarize('HTTPS Check', 'Secure HTTPS connection', 'status-ok');
+      } else {
+        document.getElementById('httpsCheck').textContent = '⚠️ You are on an insecure connection (HTTP)';
+        summarize('HTTPS Check', 'Insecure HTTP connection', 'status-warning');
+      }
+    }
+    certCheck();
+
+    // Initialize Leaflet Map
+    function initMap(lat, lon) {
+      const map = L.map('map').setView([lat, lon], 10);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '© OpenStreetMap contributors'
+      }).addTo(map);
+
+      L.marker([lat, lon]).addTo(map)
+        .bindPopup('Your detected location')
+        .openPopup();
+    }
+  </script>
+</body>
+</html>
+
