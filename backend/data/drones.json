@@ -1,0 +1,4 @@
+[
+  {"drone_name": "Drone A", "latitude": 9.02, "longitude": 38.74, "risk": "High", "alert": true},
+  {"drone_name": "Drone B", "latitude": 8.99, "longitude": 38.70, "risk": "Medium", "alert": false}
+]
