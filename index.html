@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Activity Watcher</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>🌐 Digital Activity Watcher</h1>
+
+  <!-- IP Address & Location -->
+  <section>
+    <h2>📍 IP Address & Location</h2>
+    <div id="ip-info">Loading IP info...</div>
+    <div id="map" style="height: 300px;"></div>
+  </section>
+
+  <!-- Browser Fingerprint -->
+  <section>
+    <h2>🧠 Browser Fingerprint</h2>
+    <pre id="browser-fingerprint">Loading fingerprint...</pre>
+  </section>
+
+  <!-- Known Tracker Domains -->
+  <section>
+    <h2>👁️ Known Tracker Domains</h2>
+    <ul id="tracker-list">
+      <li>Loading trackers...</li>
+    </ul>
+  </section>
+
+  <!-- Drone Alerts -->
+  <section>
+    <h2>🚁 Drone Alerts</h2>
+    <ul id="droneAlerts">
+      <li>Loading drone alerts...</li>
+    </ul>
+  </section>
+
+  <!-- Tracker History Chart -->
+  <section>
+    <h2>📊 Tracker History</h2>
+    <canvas id="trackerHistoryChart" height="200"></canvas>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
